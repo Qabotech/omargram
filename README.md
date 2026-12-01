@@ -37,20 +37,7 @@ omargram/
 Doing database work now means: add a method to the matching file in `app/repositories/`,
 call it from the page. Pages contain no SQL.
 
-## Setup on Hostinger
 
-1. **Create the database** - hPanel -> Websites -> *your site* -> Databases -> Management.
-   Create a database and a user; note the name, user and password
-   (Hostinger prefixes them, e.g. `u123456789_omargram`).
-2. **Import the tables** - click *Enter phpMyAdmin* next to that database,
-   select the database in the left tree, tab **Import** -> choose `database/schema.sql` -> **Import**.
-   (The file has no `CREATE DATABASE`, which shared hosting does not allow. It is safe to
-   import twice: it uses `CREATE TABLE IF NOT EXISTS` and never deletes data.)
-3. **Upload the project** into `public_html/` (File Manager, FTP or the Git integration).
-4. **Add your credentials** - copy `config/config.example.php` to `config/config.local.php`
-   and fill in database name, user and password (host stays `localhost`).
-   `config.local.php` is git-ignored, so the password never goes to GitHub.
-5. Open the site -> register an account -> log in.
 
 Requirements: PHP 7.4+ with PDO MySQL (default on Hostinger), MySQL 5.7+ / MariaDB 10.3+.
 
