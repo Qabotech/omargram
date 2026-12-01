@@ -1,0 +1,9 @@
+# Secrets - never commit real credentials
+config/config.local.php
+.env
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

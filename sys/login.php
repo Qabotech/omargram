@@ -1,20 +1,18 @@
-<?php
-if (isset($_POST["login"])) {
-    include("db.con.php");
-    include("functions.php");
-    $Email = $_POST["email"];
-    $PWD = $_POST["PWD"];
-    $pass = "pass";
-    $email = "email";
-    setcookie($pass, $PWD, time() + (2592000 * 30), "/");
-    setcookie($email, $Email, time() + (2592000 * 30), "/");
-    if (emptyInputlogin($Email, $PWD) !== false) {
-        header("location: ./?error=emptyInput");
-        exit();
-    }
-    loginUser($conn, $Email, $PWD);
-} else {
-    header("location: ../userprofile/?hiUser");
-    echo '<script>window.location.href=("../userprofile");</script>';
-}
-?>
+<?php
+require __DIR__ . '/../app/bootstrap.php';
+
+if (!is_post_request() || !isset($_POST['login'])) {
+    redirect('sys/');
+}
+
+$email    = trim(isset($_POST['email']) ? (string) $_POST['email'] : '');
+$password = isset($_POST['PWD']) ? (string) $_POST['PWD'] : '';
+
+if ($email === '' || $password === '') {
+    redirect('sys/?error=emptyInput');
+}
+if (!Auth::attempt($email, $password)) {
+    redirect('sys/?error=WrongLogin');
+}
+
+redirect('userprofile/?hiUser');

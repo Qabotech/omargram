@@ -12,8 +12,7 @@ body {
     align-items: center;
     flex-direction: column;
     border: 1px solid gray;
-    gap: 3em;
-    max-height: 100vh;
+    gap: 5em;
 }
 
 form {
@@ -26,7 +25,7 @@ form {
     width: 75%;
 }
 
-form input, textarea {
+form input {
     width: 100%;
     padding: 0.5em;
     border-radius: 3px;
@@ -56,12 +55,11 @@ h4 a {
 
 .hide {
     display: none;
-}
-
-textarea {
-    height: 7em;
-}
-
-.cont>.flex {
-    gap: 1em;
+}
+.notice {
+    width: 75%;
+    padding: 0.6em 0.8em;
+    border: 1px solid var(--blue-color);
+    border-radius: 5px;
+    text-align: center;
 }

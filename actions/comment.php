@@ -1,20 +1,15 @@
-<?php
-include("../sys/db.con.php");
-if (isset($_POST["send"])) {
-    $user_id = $_POST["user_id"];
-    $post_id = $_POST["post_id"];
-    $comment = $_POST["comment"];
-
-        $sql = "INSERT INTO comments (user_nr, post_nr, comment) VALUES ('$user_id', '$post_id','$comment')";
-        if (mysqli_query($conn, $sql)) {
-            header('../');
-            echo "<script>window.location.href = '../';</script>";
-            exit();
-        } else {
-            echo "Error: " . $sql . "<br>" . mysqli_error($conn);
-        }
-
-
-mysqli_close($conn);
-}
-?>
+<?php
+/** Form handler: adds a comment of the logged-in user to a post. */
+require __DIR__ . '/../app/bootstrap.php';
+Auth::requireLogin();
+
+if (is_post_request() && isset($_POST['post_id'], $_POST['comment'])) {
+    $postId  = (int) $_POST['post_id'];
+    $comment = trim((string) $_POST['comment']);
+
+    if ($comment !== '' && PostRepository::find($postId, Auth::id()) !== null) {
+        CommentRepository::add($postId, Auth::id(), mb_substr($comment, 0, 1000));
+    }
+}
+
+redirect_back('');
